@@ -51,7 +51,7 @@ The request stream remains associated with this subscription. Subsequent REQUEST
 
 The application calls `Publisher::publish()` with a `PublishedObject`. The Publisher checks that the session is ready and forwards the object to `SendDataPlane::publish()`. `SendDataPlane` finds the registered track and examines its subscriptions. For each subscription whose forwarding state and filter permit delivery, it selects the sending path according to the object’s delivery kind. The diagram below shows subgroup stream delivery on the left and datagram delivery on the right.
 
-<img width="1200" alt="image" src="https://github.com/user-attachments/assets/786f7c51-6c28-4920-b184-70457d777d86" />
+<img width="1200" alt="image" src="https://github.com/user-attachments/assets/e104ac59-049f-4e4e-89c9-be3516b21359" />
 
 For subgroup delivery, `SendDataPlane::publish()` calls `send_on_subgroup_stream()`, which manages outgoing streams by Group ID and Subgroup ID within each subscription. When a new stream is needed, it invokes `callbacks_.open_data_stream()`. This calls `Publisher::open_data_stream()`, which asks `MsQuicTransportAdapter` to open a unidirectional stream and return its `StreamContext`.
 
